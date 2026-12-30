@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /reports/
+
+Sitemap: https://wlee11025-hub.github.io/dalbit-saju/sitemap.xml

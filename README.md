@@ -16,6 +16,9 @@ free/engine.js             만세력 계산 엔진 (절기·음양력 표 내장
 orders.json                주문 대조표 — 해시와 파일 경로만
 reports/<token>.pdf        구매자별 리포트 PDF (무작위 32자 토큰 파일명)
 sample/                    예시 고객 기준 샘플 (990원 3쪽 · 3,900원 19쪽)
+og-image.png               공유 미리보기(OG) 이미지 1200×630
+favicon.svg                파비콘
+sitemap.xml · robots.txt   검색엔진용 사이트맵·크롤링 규칙 (reports/ 비노출)
 ```
 
 ## 열람 방식 (개인정보 최소화)
