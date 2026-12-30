@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 정미년 신년운세 · 리포트 열람 | 달빛사주 · 달빛타로</title>
+<meta name="description" content="주문번호 16자리와 휴대폰 뒷자리 4자리만 입력하면 2027 정미년 신년운세 리포트를 폰에서 바로 보고 PDF로 저장할 수 있습니다. 달빛사주 · 달빛타로.">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="2027 정미년 신년운세 리포트 열람 | 달빛사주 · 달빛타로">
+<meta property="og:description" content="주문번호 16자리와 휴대폰 뒷자리 4자리만 입력하면 리포트를 폰에서 바로 보고 PDF로 저장할 수 있어요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0f1f;
+    --bg2:#101733;
+    --panel:rgba(20,28,54,.78);
+    --panel-line:rgba(217,179,106,.34);
+    --gold:#d9b36a;
+    --gold-hi:#f3dca8;
+    --ivory:#f6efe0;
+    --muted:#a7afc4;
+    --red:#e0705c;
+    --green:#7fd0a0;
+    --radius:18px;
+    --serif:'Noto Serif KR','Nanum Myeongjo','Apple SD Gothic Neo',serif;
+    --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(120% 70% at 50% -10%, #1d2750 0%, rgba(13,18,38,0) 60%),
+      radial-gradient(90% 50% at 50% 110%, #1a1638 0%, rgba(10,15,31,0) 65%),
+      var(--bg);
+    color:var(--ivory);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.62;
+    letter-spacing:-.01em;
+  }
+  /* 은은한 별 — 장식 */
+  body::before{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; opacity:.5;
+    background-image:
+      radial-gradient(1.2px 1.2px at 12% 18%, rgba(246,239,224,.55) 50%, transparent 51%),
+      radial-gradient(1px 1px at 82% 12%, rgba(246,239,224,.45) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 68% 32%, rgba(243,220,168,.45) 50%, transparent 51%),
+      radial-gradient(1px 1px at 22% 62%, rgba(246,239,224,.35) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 90% 72%, rgba(243,220,168,.35) 50%, transparent 51%),
+      radial-gradient(1px 1px at 40% 86%, rgba(246,239,224,.3) 50%, transparent 51%);
+  }
+  .wrap{
+    position:relative;
+    width:100%;
+    max-width:480px;
+    margin:0 auto;
+    padding:28px 18px calc(40px + env(safe-area-inset-bottom));
+  }
+  /* ---------- 머리말 ---------- */
+  header.top{ text-align:center; padding:14px 0 22px; }
+  .brand{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--serif); font-weight:700; font-size:13px; letter-spacing:.22em;
+    color:var(--gold-hi);
+  }
+  .brand::before,.brand::after{ content:""; width:18px; height:1px; background:linear-gradient(90deg, transparent, var(--gold)); }
+  .brand::after{ transform:scaleX(-1); }
+  h1{
+    font-family:var(--serif); font-weight:900;
+    font-size:27px; line-height:1.32; margin:14px 0 6px; letter-spacing:-.02em;
+    color:var(--ivory);
+  }
+  h1 small{ display:block; font-size:14px; font-weight:600; color:var(--gold); letter-spacing:.08em; margin-top:6px; }
+  .lede{ margin:10px auto 0; max-width:360px; color:var(--muted); font-size:14.5px; }
+  .moon{ font-size:22px; color:var(--gold); margin-top:6px; letter-spacing:.3em; }
+
+  /* ---------- 공통 카드 ---------- */
+  .card{
+    background:linear-gradient(180deg, rgba(24,33,64,.88), rgba(16,23,47,.9));
+    border:1px solid var(--panel-line);
+    border-radius:var(--radius);
+    padding:22px 18px;
+    box-shadow:0 18px 44px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.04);
+    margin-bottom:16px;
+  }
+  .card h2{
+    font-family:var(--serif); font-weight:700; font-size:19px; margin:0 0 6px; letter-spacing:-.01em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h2 .dot{ width:6px; height:6px; border-radius:50%; background:var(--gold); display:inline-block; box-shadow:0 0 10px var(--gold); }
+  .card p.sub{ margin:0 0 16px; color:var(--muted); font-size:14px; }
+
+  /* ---------- 입력 ---------- */
+  label.field{ display:block; margin-bottom:14px; }
+  label.field .lb{ display:block; font-size:13.5px; color:var(--gold-hi); font-weight:500; margin-bottom:6px; }
+  input[type=text]{
+    width:100%; height:56px; padding:0 16px;
+    background:#0b1228;
+    border:1px solid rgba(217,179,106,.32);
+    border-radius:14px;
+    color:var(--ivory);
+    font-family:var(--sans);
+    font-size:19px; letter-spacing:.08em;
+    font-variant-numeric: tabular-nums;
+    outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input[type=text]::placeholder{ color:#5d6781; letter-spacing:.04em; }
+  input[type=text]:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(217,179,106,.18);
+  }
+  input#last4{ width:120px; }
+
+  .btn-main{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; height:56px; margin-top:6px;
+    border:none; border-radius:14px; cursor:pointer;
+    background:linear-gradient(180deg,#f0d79f,#c79b4e);
+    color:#1b1407; font-family:var(--serif); font-weight:900; font-size:17.5px; letter-spacing:.01em;
+    box-shadow:0 10px 24px rgba(199,155,78,.28);
+    text-decoration:none;
+    transition:transform .08s, filter .15s;
+  }
+  .btn-main:active{ transform:translateY(1px); }
+  .btn-main:disabled{ filter:grayscale(.5) brightness(.8); cursor:wait; }
+  .btn-soft{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; height:52px; margin-top:10px;
+    border:1px solid rgba(217,179,106,.5); border-radius:14px;
+    background:rgba(217,179,106,.08);
+    color:var(--gold-hi); font-family:var(--sans); font-weight:700; font-size:15.5px;
+    text-decoration:none; cursor:pointer;
+  }
+  .btn-soft:active{ background:rgba(217,179,106,.18); }
+  .btn-link{
+    display:inline-block; background:none; border:none; padding:0; cursor:pointer;
+    color:var(--gold-hi); font:inherit; font-size:13.5px; text-decoration:underline; text-underline-offset:3px;
+  }
+  .err{
+    margin:14px 0 0; padding:12px 14px; border-radius:12px;
+    background:rgba(224,112,92,.12); border:1px solid rgba(224,112,92,.4);
+    color:#ffd2c8; font-size:14px; line-height:1.55;
+  }
+  .note{ margin:14px 0 0; color:var(--muted); font-size:13px; }
+  .note b{ color:var(--gold-hi); font-weight:500; }
+
+  /* ---------- 결과 ---------- */
+  #result[hidden]{ display:none; }
+  .result-card{ border-color:rgba(127,208,160,.45); }
+  .ok-row{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+  .ok-mark{
+    width:34px; height:34px; border-radius:50%; flex:none;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(127,208,160,.14); border:1px solid rgba(127,208,160,.55);
+    color:var(--green); font-size:17px; font-weight:700;
+  }
+  .ok-title{ font-family:var(--serif); font-weight:700; font-size:19px; }
+  .meta-line{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 4px; }
+  .chip{
+    font-size:13px; padding:4px 11px; border-radius:999px;
+    border:1px solid rgba(217,179,106,.4); color:var(--gold-hi); background:rgba(217,179,106,.08);
+  }
+  .chip.page{ border-color:rgba(255,255,255,.16); color:var(--muted); background:rgba(255,255,255,.03); }
+  .viewer{
+    margin-top:14px; border:1px solid rgba(217,179,106,.28); border-radius:14px; overflow:hidden; background:#0b1228;
+  }
+  .viewer iframe{ display:block; width:100%; height:72vh; border:0; background:#0b1228; }
+  .viewer-bar{ display:flex; justify-content:space-between; align-items:center; padding:8px 12px; font-size:12.5px; color:var(--muted); border-bottom:1px solid rgba(217,179,106,.18); }
+  .viewer-bar a{ color:var(--gold-hi); text-decoration:none; }
+
+  /* ---------- 안내 목록 ---------- */
+  .guide{ list-style:none; padding:0; margin:0; }
+  .guide li{ position:relative; padding:0 0 0 18px; margin:0 0 10px; font-size:14px; color:#d4d0c4; }
+  .guide li::before{ content:""; position:absolute; left:2px; top:9px; width:5px; height:5px; border-radius:50%; background:var(--gold); opacity:.85; }
+  .guide li b{ color:var(--gold-hi); font-weight:500; }
+  .guide li:last-child{ margin-bottom:0; }
+
+  /* ---------- 샘플 · 체험판 ---------- */
+  .sample-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px; }
+  .sample-btn{
+    display:block; padding:14px 12px; border-radius:14px; text-decoration:none;
+    border:1px solid rgba(217,179,106,.34); background:rgba(217,179,106,.06);
+    color:var(--ivory);
+  }
+  .sample-btn .t{ display:block; font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold-hi); }
+  .sample-btn .d{ display:block; font-size:12.5px; color:var(--muted); margin-top:2px; }
+  .sample-btn:active{ background:rgba(217,179,106,.14); }
+
+  /* ---------- 크몽 / 무료 체험 ---------- */
+  .cross{ display:flex; flex-direction:column; gap:10px; }
+  .cross a{ text-decoration:none; }
+
+  /* ---------- 바닥글 ---------- */
+  footer.foot{ margin-top:26px; text-align:center; color:#8b93a9; font-size:12.5px; line-height:1.7; }
+  footer.foot .fbrand{ font-family:var(--serif); font-weight:700; letter-spacing:.16em; color:var(--gold); font-size:12.5px; margin-bottom:8px; }
+  footer.foot p{ margin:4px 0; }
+  .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .spin{ display:inline-block; width:16px; height:16px; border:2px solid rgba(27,20,7,.3); border-top-color:#1b1407; border-radius:50%; animation:sp .8s linear infinite; vertical-align:-2px; }
+  @keyframes sp{ to{ transform:rotate(360deg); } }
+  @media (min-width:820px){
+    .wrap{ max-width:640px; padding-top:44px; }
+    h1{ font-size:32px; }
+  }
+  @media (prefers-reduced-motion: reduce){ .spin{ animation:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">달빛사주 · 달빛타로</div>
+    <h1>2027 정미년 신년운세<small>리포트 열람 · PDF 저장</small></h1>
+    <p class="lede">주문번호 16자리와 휴대폰 뒷자리 4자리만 넣으면, 주문하신 리포트를 폰에서 바로 보고 PDF로 저장할 수 있어요.</p>
+    <div class="moon" aria-hidden="true">☾ 丁未 ☽</div>
+  </header>
+
+  <main>
+    <!-- 조회 -->
+    <section class="card" id="lookupCard" aria-labelledby="lookupTitle">
+      <h2 id="lookupTitle"><span class="dot" aria-hidden="true"></span>내 리포트 열기</h2>
+      <p class="sub">로그인·회원가입 없이 숫자만으로 확인합니다.</p>
+      <form id="lookupForm" novalidate autocomplete="off">
+        <label class="field" for="orderNo">
+          <span class="lb">주문번호 16자리</span>
+          <input type="text" id="orderNo" name="orderNo" inputmode="numeric" pattern="[0-9]*" maxlength="16"
+                 placeholder="주문 확인 문자·메일의 주문번호" autocomplete="off" autocorrect="off" spellcheck="false">
+        </label>
+        <label class="field" for="last4">
+          <span class="lb">휴대폰 뒷자리 4자리</span>
+          <input type="text" id="last4" name="last4" inputmode="numeric" pattern="[0-9]*" maxlength="4"
+                 placeholder="0000" autocomplete="off" autocorrect="off" spellcheck="false">
+        </label>
+        <button type="submit" class="btn-main" id="submitBtn">리포트 열기</button>
+        <p class="err" id="formErr" role="alert" hidden></p>
+      </form>
+      <p class="note"><b>주문번호</b>는 결제 후 받은 주문 확인 메일·문자(리틀리 알림)에 있습니다. <b>뒷자리 4자리</b>는 주문할 때 적은 휴대폰 번호의 마지막 4자리입니다.</p>
+    </section>
+
+    <!-- 결과 -->
+    <section class="card result-card" id="result" aria-live="polite" hidden>
+      <div class="ok-row">
+        <div class="ok-mark" aria-hidden="true">✓</div>
+        <div class="ok-title">리포트가 준비되었어요</div>
+      </div>
+      <div class="meta-line">
+        <span class="chip" id="resLabel">2027 정미년 신년운세</span>
+        <span class="chip page" id="resPages"></span>
+      </div>
+      <p class="sub" style="margin:10px 0 12px">아래 버튼으로 바로 보거나 폰에 저장해 두세요. 링크는 이 기기에서 계속 열 수 있으니 화면을 닫아도 다시 들어올 수 있어요.</p>
+      <a class="btn-main" id="btnView" href="#" target="_blank" rel="noopener">리포트 바로 보기</a>
+      <a class="btn-soft" id="btnSave" href="#" download="달빛사주-2027-정미년-신년운세.pdf">PDF 저장 (다운로드)</a>
+      <div class="viewer" id="viewer" hidden>
+        <div class="viewer-bar"><span>미리보기</span><a id="viewerOpen" href="#" target="_blank" rel="noopener">새 탭에서 크게 보기 ↗</a></div>
+        <iframe id="pdfFrame" title="2027 신년운세 리포트 PDF 미리보기" loading="lazy"></iframe>
+      </div>
+      <p class="note" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <button type="button" class="btn-link" id="againBtn">다른 주문 조회</button>
+        <span>열리지 않으면 ‘PDF 저장’을 눌러 보세요.</span>
+      </p>
+    </section>
+
+    <!-- 발송 안내 -->
+    <section class="card" aria-labelledby="guideTitle">
+      <h2 id="guideTitle"><span class="dot" aria-hidden="true"></span>발송·확인 안내</h2>
+      <ul class="guide">
+        <li>리포트는 <b>결제 확인 후 순차 발송</b>하며, 보통 <b>30분 이내</b>에 올라옵니다. <b>밤 12시 이후 주문은 오전 9시까지</b> 올라옵니다.</li>
+        <li>바로 안 보이면 <b>주문하신 메일함의 스팸함</b>을 먼저 확인해 주세요.</li>
+        <li>그래도 열리지 않으면 <b>주문번호를 적어 판매자에게</b> 알려 주세요. <a href="https://litt.ly/wlee11025_/sale/03rxpKE" target="_blank" rel="noopener" style="color:var(--gold-hi)">리틀리 상품 페이지</a>의 판매자 연락처로 문의하실 수 있어요.</li>
+        <li>리포트는 <b>재미·참고용</b> 콘텐츠입니다. 의료·투자·법률 문제의 전문 조언을 대신하지 않습니다.</li>
+      </ul>
+    </section>
+
+    <!-- 샘플 -->
+    <section class="card" aria-labelledby="sampleTitle">
+      <h2 id="sampleTitle"><span class="dot" aria-hidden="true"></span>미리보기 샘플</h2>
+      <p class="sub">주문 전에도 어떤 리포트인지 먼저 볼 수 있어요. (폰 세로 · 예시 고객 기준 샘플)</p>
+      <div class="sample-grid">
+        <a class="sample-btn" href="sample/sample-990-mobile-3p.pdf" target="_blank" rel="noopener">
+          <span class="t">990원 맛보기</span><span class="d">3쪽 샘플 보기 ↗</span>
+        </a>
+        <a class="sample-btn" href="sample/sample-3900-mobile-19p.pdf" target="_blank" rel="noopener">
+          <span class="t">3,900원 본편</span><span class="d">19쪽 샘플 보기 ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 다른 길 -->
+    <section class="card" aria-labelledby="moreTitle">
+      <h2 id="moreTitle"><span class="dot" aria-hidden="true"></span>아직 주문 전이라면</h2>
+      <div class="cross">
+        <a class="btn-soft" href="free/">무료 만세력 체험판 열기 — 내 사주 여덟 글자 보기</a>
+        <a class="btn-soft" href="https://litt.ly/wlee11025_/sale/03rxpKE" target="_blank" rel="noopener">2027 신년운세 리포트 주문하기 (990원 · 3,900원) ↗</a>
+        <a class="btn-soft" href="https://kmong.com/gig/823993" target="_blank" rel="noopener">크몽 #823993 · 달빛타로 1:1 타로 상담 (5,000~15,000원) ↗</a>
+      </div>
+      <p class="note">더 깊은 풀이가 필요하면 크몽 <b>#823993</b> 1:1 상담으로 이어갈 수 있어요.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="fbrand">달빛사주 · 달빛타로</div>
+    <p>전통 명리 풀이를 바탕으로 한 재미·참고용 운세 콘텐츠입니다.</p>
+    <p>리포트의 무단 복제·재배포를 금합니다. · © 2026 달빛사주</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $("lookupForm"), orderInput = $("orderNo"), last4Input = $("last4");
+  var submitBtn = $("submitBtn"), formErr = $("formErr");
+  var lookupCard = $("lookupCard"), result = $("result");
+  var resLabel = $("resLabel"), resPages = $("resPages");
+  var btnView = $("btnView"), btnSave = $("btnSave"), viewer = $("viewer"), pdfFrame = $("pdfFrame"), viewerOpen = $("viewerOpen");
+  var againBtn = $("againBtn");
+  var ordersCache = null;
+
+  // 숫자만 남기기
+  function digitsOnly(el){
+    var v = el.value.replace(/[^0-9]/g, "");
+    if (v !== el.value) el.value = v;
+  }
+  orderInput.addEventListener("input", function(){ digitsOnly(orderInput); hideErr(); });
+  last4Input.addEventListener("input", function(){ digitsOnly(last4Input); hideErr(); });
+
+  function hideErr(){ formErr.hidden = true; formErr.textContent = ""; }
+  function showErr(msg){ formErr.textContent = msg; formErr.hidden = false; }
+
+  function setLoading(on){
+    submitBtn.disabled = on;
+    submitBtn.innerHTML = on ? '<span class="spin" aria-hidden="true"></span> 확인 중…' : "리포트 열기";
+  }
+
+  function hex(buf){
+    var b = new Uint8Array(buf), out = "";
+    for (var i = 0; i < b.length; i++) out += b[i].toString(16).padStart(2, "0");
+    return out;
+  }
+
+  async function sha256Hex(text){
+    if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) {
+      throw new Error("no_subtle");
+    }
+    var data = new TextEncoder().encode(text);
+    return hex(await crypto.subtle.digest("SHA-256", data));
+  }
+
+  async function loadOrders(){
+    if (ordersCache) return ordersCache;
+    var res = await fetch("orders.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("orders_http_" + res.status);
+    var j = await res.json();
+    var list = Array.isArray(j) ? j : (j && Array.isArray(j.orders) ? j.orders : []);
+    ordersCache = list;
+    return list;
+  }
+
+  function safeFile(f){
+    // 공개 JSON에서 읽은 경로는 reports/ 아래의 .pdf 만 허용
+    return typeof f === "string" && /^reports\/[A-Za-z0-9_-]+\.pdf$/.test(f);
+  }
+
+  function showResult(o){
+    var file = encodeURI(o.file);
+    var label = (typeof o.label === "string" && o.label) ? o.label : "2027 정미년 신년운세 리포트";
+    resLabel.textContent = label;
+    resPages.textContent = (o.pages ? o.pages + "쪽" : "");
+    resPages.hidden = !o.pages;
+    btnView.href = file;
+    btnSave.href = file;
+    btnSave.setAttribute("download", "달빛사주-2027-정미년-신년운세.pdf");
+    viewerOpen.href = file;
+    // 넓은 화면에서는 인라인 미리보기, 폰에서는 새 탭(기기 PDF 뷰어)으로
+    var wide = window.matchMedia && window.matchMedia("(min-width: 820px)").matches;
+    if (wide) {
+      pdfFrame.src = file;
+      viewer.hidden = false;
+    } else {
+      pdfFrame.removeAttribute("src");
+      viewer.hidden = true;
+    }
+    lookupCard.hidden = true;
+    result.hidden = false;
+    try { result.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { result.scrollIntoView(); }
+  }
+
+  function resetView(){
+    result.hidden = true;
+    lookupCard.hidden = false;
+    viewer.hidden = true;
+    pdfFrame.removeAttribute("src");
+    form.reset();
+    hideErr();
+    try { lookupCard.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+    orderInput.focus();
+  }
+  againBtn.addEventListener("click", resetView);
+
+  form.addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    hideErr();
+    digitsOnly(orderInput); digitsOnly(last4Input);
+    var orderNo = orderInput.value, last4 = last4Input.value;
+    if (orderNo.length < 10) { showErr("주문번호를 숫자만 정확히 입력해 주세요. (주문 확인 메일·문자에 있는 숫자 16자리)"); orderInput.focus(); return; }
+    if (last4.length !== 4) { showErr("휴대폰 뒷자리 4자리를 입력해 주세요."); last4Input.focus(); return; }
+
+    setLoading(true);
+    try {
+      var h = await sha256Hex(orderNo + ":" + last4);
+      var list = await loadOrders();
+      var found = null;
+      for (var i = 0; i < list.length; i++) {
+        var o = list[i];
+        if (o && typeof o.hash === "string" && o.hash.toLowerCase() === h && safeFile(o.file)) { found = o; break; }
+      }
+      if (found) {
+        showResult(found);
+      } else {
+        showErr("일치하는 리포트를 찾지 못했어요. 주문번호 16자리와 휴대폰 뒷자리 4자리를 한 번 더 확인해 주세요. 방금 주문하셨다면 보통 30분 이내(밤 12시 이후 주문은 오전 9시까지)에 올라오니 잠시 후 다시 열어 주세요. 계속 열리지 않으면 주문번호를 적어 리틀리 상품 페이지의 판매자 연락처로 알려 주시면 바로 확인해 드립니다.");
+      }
+    } catch (e) {
+      if (e && e.message === "no_subtle") {
+        showErr("이 브라우저에서는 보안 확인 기능을 쓸 수 없어요. 크롬·사파리 최신 버전으로 다시 열어 주세요.");
+      } else {
+        showErr("지금 확인이 잘 안 돼요. 잠시 후 다시 시도해 주세요. (계속 안 되면 리틀리 상품 페이지의 판매자 연락처로 알려 주세요)");
+      }
+    } finally {
+      setLoading(false);
+    }
+  });
+})();
+</script>
+</body>
+</html>

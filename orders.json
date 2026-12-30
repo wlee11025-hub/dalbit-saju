@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-30T18:47:14+09:00",
+  "scheme": "sha256(order_no + ':' + last4)",
+  "orders": [
+    {
+      "hash": "270b40de7df1e4cb4239a2973aad9912d4cf1ceee7ee9594f1c7dadf75c764c8",
+      "file": "reports/demo-bR2mzzi7ucmIoiKKJsgiMohwdMWhgAoa.pdf",
+      "label": "990원 맛보기 (테스트 샘플)",
+      "pages": 3,
+      "added": "2026-12-30"
+    }
+  ]
+}
