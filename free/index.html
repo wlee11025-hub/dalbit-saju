@@ -591,11 +591,11 @@
     '<div class="slip cta" id="cta">' +
       '<p class="kicker">더 깊이 보고 싶다면 · 두 갈래</p>' +
       '<h2>① 2027 신년운세 PDF 리포트</h2>' +
-      '<p class="sub" style="margin:4px 0 0">내 사주로 만든 폰 세로 리포트를 주문하신 이메일·문자로 보내 드려요. 결제 후 순차 발송(보통 30분 이내, 밤 12시 이후 주문은 오전 9시까지).</p>' +
+      '<p class="sub" style="margin:4px 0 0">결제 후 카카오톡 알림톡으로 19쪽 리포트 열람 링크를 바로 보내 드려요! (보통 30분 이내 · 밤 12시 이후 주문은 오전 9시까지)</p>' +
       '<div class="order-box" id="orderBox">' +
         '<p class="order-title">리틀리 주문서 <b>요청사항</b>에 붙여넣을 양식</p>' +
-        '<p class="order-sub">입력한 생년월일·태어난 시로 1~4번을 자동으로 채웠어요. 결제 버튼을 누르면 이 양식이 자동 복사돼요. <b>3번 이메일</b>만 직접 적어 주세요.</p>' +
-        '<textarea class="order-text" id="orderText" rows="4" readonly aria-label="리틀리 주문서 요청사항에 붙여넣을 양식"></textarea>' +
+        '<p class="order-sub">입력한 생년월일·태어난 시로 1~2번을 자동으로 채웠어요. 결제 버튼을 누르면 이 양식이 자동 복사돼요.</p>' +
+        '<textarea class="order-text" id="orderText" rows="3" readonly aria-label="리틀리 주문서 요청사항에 붙여넣을 양식"></textarea>' +
         '<button type="button" class="btn-soft" id="copyOnlyBtn">양식만 먼저 복사</button>' +
         '<p class="order-msg" id="orderMsg" role="status" aria-live="polite" hidden></p>' +
       '</div>' +
@@ -637,7 +637,7 @@
   }
 
   /* ---------------- 리틀리 주문서 양식 자동 복사 ---------------- */
-  var COPY_OK_HTML = "<b>✓ 생년월일·시간 양식 복사 완료!</b> 리틀리 주문서 ‘요청사항’ 칸에 붙여넣고 이메일(3번)만 적어 주세요.";
+  var COPY_OK_HTML = "<b>✓ 주문 양식 복사 완료!</b> 리틀리 주문서 ‘요청사항’ 칸에 그대로 붙여넣어 주세요.";
   var COPY_FAIL_HTML = "<b>자동 복사가 막혔어요.</b> 위 양식 상자를 길게 눌러 전체 선택한 뒤 복사해 주세요.";
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
   function orderTextFor(s){
@@ -655,7 +655,7 @@
       var hp = HOUR_NAMES[s.hourBranch].split(" · ");
       line2 = hp[0] + (hp[1] ? " (" + hp[1] + ")" : "");
     }
-    return "1) " + line1 + "\n2) " + line2 + "\n3) (리포트 받을 이메일 입력)\n4) 동의";
+    return "1) " + line1 + "\n2) " + line2 + "\n3) 개인정보 동의";
   }
   function fitOrderText(){
     var ta = $("orderText");
