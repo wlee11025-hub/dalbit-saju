@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T18:47:14+09:00",
+  "updated": "2027-01-01T14:28:05+09:00",
   "scheme": "sha256(order_no + ':' + last4)",
   "orders": [
     {
@@ -8,6 +8,13 @@
       "label": "990원 맛보기 (테스트 샘플)",
       "pages": 3,
       "added": "2026-12-30"
+    },
+    {
+      "hash": "98f349d4cfa423ac0d99cbb5ff387a8583a8ab39d9972c1c904f3cbdc633376d",
+      "file": "reports/cvSmAybdYlG0v9ksFrlAhTteaMVPsxUi.pdf",
+      "label": "3,900원 본편",
+      "pages": 19,
+      "added": "2027-01-01"
     }
   ]
 }
