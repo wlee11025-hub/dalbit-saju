@@ -202,6 +202,20 @@
   .link-row{ display:flex; gap:8px; margin-top:10px; }
   .link-row a{ flex:1; font-size:13px; text-align:center; padding:10px 8px; border-radius:12px; border:1px solid rgba(217,179,106,.3); color:var(--gold-hi); text-decoration:none; background:rgba(217,179,106,.05); }
 
+  /* 리틀리 주문서 요청사항 양식 자동복사 */
+  .order-box{ margin-top:12px; padding:14px 13px; border:1px solid rgba(217,179,106,.45); border-radius:14px; background:rgba(9,14,32,.72); }
+  .order-box .order-title{ margin:0 0 3px; font-family:var(--serif); font-weight:700; font-size:15.5px; color:var(--gold-hi); }
+  .order-box .order-title b{ color:var(--ivory); font-weight:700; }
+  .order-box .order-sub{ margin:0 0 10px; font-size:12.5px; color:var(--muted); line-height:1.55; }
+  .order-box .order-sub b{ color:var(--gold-hi); font-weight:700; }
+  .order-text{ display:block; width:100%; min-height:0; resize:none; overflow:hidden; border:1px solid rgba(217,179,106,.32); border-radius:10px; background:#0b1228; color:var(--ivory); font-family:var(--sans); font-size:15px; line-height:1.7; padding:10px 12px; letter-spacing:-.01em; }
+  .order-text:focus{ outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(217,179,106,.16); }
+  .order-box .btn-soft{ height:44px; margin-top:10px; font-size:14.5px; }
+  .order-msg, .copy-note{ margin:8px 0 0; padding:10px 12px; border-radius:10px; border:1px solid rgba(127,208,160,.55); background:rgba(127,208,160,.12); color:#d9f5e3; font-size:13px; line-height:1.55; }
+  .order-msg b, .copy-note b{ color:#b8f0cf; font-weight:700; }
+  .order-msg.err, .copy-note.err{ border-color:rgba(224,112,92,.55); background:rgba(224,112,92,.12); color:#ffd2c8; }
+  .order-msg.err b, .copy-note.err b{ color:#ffd2c8; }
+
   /* 안내·FAQ (검색용 본문) */
   .info p{ margin:0 0 10px; font-size:13.5px; color:#d4d0c4; line-height:1.68; }
   .info ul{ margin:0 0 10px; padding-left:18px; font-size:13.5px; color:#d4d0c4; line-height:1.65; }
@@ -578,15 +592,22 @@
       '<p class="kicker">더 깊이 보고 싶다면 · 두 갈래</p>' +
       '<h2>① 2027 신년운세 PDF 리포트</h2>' +
       '<p class="sub" style="margin:4px 0 0">내 사주로 만든 폰 세로 리포트를 주문하신 이메일·문자로 보내 드려요. 결제 후 순차 발송(보통 30분 이내, 밤 12시 이후 주문은 오전 9시까지).</p>' +
+      '<div class="order-box" id="orderBox">' +
+        '<p class="order-title">리틀리 주문서 <b>요청사항</b>에 붙여넣을 양식</p>' +
+        '<p class="order-sub">입력한 생년월일·태어난 시로 1~4번을 자동으로 채웠어요. 결제 버튼을 누르면 이 양식이 자동 복사돼요. <b>3번 이메일</b>만 직접 적어 주세요.</p>' +
+        '<textarea class="order-text" id="orderText" rows="4" readonly aria-label="리틀리 주문서 요청사항에 붙여넣을 양식"></textarea>' +
+        '<button type="button" class="btn-soft" id="copyOnlyBtn">양식만 먼저 복사</button>' +
+        '<p class="order-msg" id="orderMsg" role="status" aria-live="polite" hidden></p>' +
+      '</div>' +
       '<div class="plan">' +
         '<div class="plan-head"><span class="plan-name">990원 맛보기</span><span class="plan-price">990원<small>3쪽</small></span></div>' +
         '<ul><li>2027 총운 핵심 포인트 3가지</li><li>좋은 달 1곳 · 조심할 달 1곳 + 이유</li><li>3,900원 본편에 담긴 것 한눈에</li></ul>' +
-        '<a class="btn-main" href="' + SALE_URL + '" target="_blank" rel="noopener">990원 맛보기 보기 ↗</a>' +
+        '<a class="btn-main js-buy" href="' + SALE_URL + '" target="_blank" rel="noopener">990원 맛보기 보기 ↗</a>' +
       '</div>' +
       '<div class="plan">' +
         '<div class="plan-head"><span class="plan-name">3,900원 본편</span><span class="plan-price">3,900원<small>19쪽</small></span></div>' +
         '<ul><li>사주 여덟 글자·오행·강약·용신 정리</li><li>2027 총운 + 12개월 월별 운세(달마다 할 일·조심)</li><li>재물·건강·인간관계·가족운 심화</li><li>좋은 달·조심할 달 달력 + 2027 계획표 + 월별 행동 카드</li></ul>' +
-        '<a class="btn-main" href="' + SALE_URL + '" target="_blank" rel="noopener">3,900원 본편 보기 ↗</a>' +
+        '<a class="btn-main js-buy" href="' + SALE_URL + '" target="_blank" rel="noopener">3,900원 본편 보기 ↗</a>' +
       '</div>' +
       '<div class="link-row">' +
         '<a href="../sample/sample-990-mobile-3p.pdf" target="_blank" rel="noopener">990 샘플 3쪽 ↗</a>' +
@@ -615,12 +636,114 @@
     try { return JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { return null; }
   }
 
+  /* ---------------- 리틀리 주문서 양식 자동 복사 ---------------- */
+  var COPY_OK_HTML = "<b>✓ 생년월일·시간 양식 복사 완료!</b> 리틀리 주문서 ‘요청사항’ 칸에 붙여넣고 이메일(3번)만 적어 주세요.";
+  var COPY_FAIL_HTML = "<b>자동 복사가 막혔어요.</b> 위 양식 상자를 길게 눌러 전체 선택한 뒤 복사해 주세요.";
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function orderTextFor(s){
+    if (!s) return "";
+    var line1;
+    if (s.cal === "lunar" && s.lunar) {
+      line1 = (s.lunar.leap ? "음력(윤달)" : "음력") + " " + s.lunar.y + "-" + pad2(s.lunar.m) + "-" + pad2(s.lunar.d);
+    } else {
+      line1 = "양력 " + s.solar.y + "-" + pad2(s.solar.m) + "-" + pad2(s.solar.d);
+    }
+    var line2;
+    if (s.hourBranch === null || s.hourBranch === undefined) {
+      line2 = "모름";
+    } else {
+      var hp = HOUR_NAMES[s.hourBranch].split(" · ");
+      line2 = hp[0] + (hp[1] ? " (" + hp[1] + ")" : "");
+    }
+    return "1) " + line1 + "\n2) " + line2 + "\n3) (리포트 받을 이메일 입력)\n4) 동의";
+  }
+  function fitOrderText(){
+    var ta = $("orderText");
+    if (!ta) return;
+    ta.style.height = "auto";
+    ta.style.height = (ta.scrollHeight + 2) + "px";
+  }
+  function legacyCopy(text){
+    var ok = false, ta = null;
+    try {
+      ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0;font-size:16px;";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    if (!ok && ta) {
+      try {
+        ta.removeAttribute("readonly");
+        ta.contentEditable = "true";
+        var rg = document.createRange(); rg.selectNodeContents(ta);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rg);
+        ta.setSelectionRange(0, text.length);
+        ok = document.execCommand("copy");
+      } catch (e2) { ok = false; }
+    }
+    if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+    return !!ok;
+  }
+  function copyOrder(text, done){
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+      try {
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyCopy(text)); });
+        return;
+      } catch (e) {}
+    }
+    done(legacyCopy(text));
+  }
+  function onCopied(ok, anchor){
+    var html = ok ? COPY_OK_HTML : COPY_FAIL_HTML;
+    if (anchor && anchor.parentNode) {
+      var prev = anchor.parentNode.querySelector(".copy-note");
+      if (prev) prev.parentNode.removeChild(prev);
+      var p = document.createElement("p");
+      p.className = "copy-note" + (ok ? "" : " err");
+      p.setAttribute("role", "status");
+      p.innerHTML = html;
+      anchor.parentNode.insertBefore(p, anchor.nextSibling);
+    } else {
+      var msg = $("orderMsg");
+      if (msg) {
+        msg.classList.toggle("err", !ok);
+        msg.innerHTML = html;
+        msg.hidden = false;
+      }
+    }
+    if (!ok) {
+      var ot = $("orderText");
+      if (ot) {
+        try { ot.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { ot.scrollIntoView(); }
+        setTimeout(function(){ try { ot.focus({ preventScroll: true }); ot.select(); ot.setSelectionRange(0, ot.value.length); } catch (e) {} }, 350);
+      }
+    }
+  }
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    var copyBtn = t && t.closest ? t.closest("#copyOnlyBtn") : null;
+    var buy = t && t.closest ? t.closest("a.js-buy") : null;
+    if (!copyBtn && !buy) return;
+    var text = orderTextFor(current);
+    if (!text) return;
+    if (copyBtn) ev.preventDefault();
+    copyOrder(text, function(ok){ onCopied(ok, buy || null); });
+  });
+  window.addEventListener("resize", function(){ var ot = $("orderText"); if (ot && ot.value) fitOrderText(); });
+
   var current = null;
   function show(saju, doScroll){
     current = saju;
     var res = $("result");
     res.innerHTML = renderResult(saju);
     res.hidden = false;
+    var ot = $("orderText");
+    if (ot) { ot.value = orderTextFor(saju); fitOrderText(); }
     if (doScroll) setTimeout(function(){ try { res.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { res.scrollIntoView(); } }, 30);
   }
 
@@ -671,7 +794,7 @@
   })();
 
   // 검증용 노출
-  window.__free = { readForm: readForm, buildSaju: S.buildSaju };
+  window.__free = { readForm: readForm, buildSaju: S.buildSaju, orderTextFor: orderTextFor };
 })();
 </script>
 </body>
