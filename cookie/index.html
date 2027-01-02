@@ -178,7 +178,8 @@
   }
   .result.show .rcard{ animation:rise .6s cubic-bezier(.2,.75,.3,1) both; }
   .result.show .share{ animation:rise .6s .12s cubic-bezier(.2,.75,.3,1) both; }
-  .result.show .funnel{ animation:rise .6s .22s cubic-bezier(.2,.75,.3,1) both; }
+  .result.show .followbox{ animation:rise .6s .2s cubic-bezier(.2,.75,.3,1) both; }
+  .result.show .funnel{ animation:rise .6s .26s cubic-bezier(.2,.75,.3,1) both; }
   @keyframes rise{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
 
   .rhead{ display:flex; align-items:center; gap:10px; position:relative; }
@@ -255,8 +256,71 @@
     color:var(--gold-hi); background:rgba(232,196,122,.08);
     border:1px solid var(--line);
   }
-  .tomorrow{ margin:14px 0 0; font-size:13px; color:var(--muted); }
-  .tomorrow b{ color:var(--gold-hi); font-weight:500; }
+  /* ---------- 공유 혜택 한 줄 ---------- */
+  .share-hint{ margin:12px 0 0; font-size:13px; line-height:1.6; color:var(--muted); word-break:keep-all; text-wrap:balance; }
+  .share-hint b{ color:var(--gold-hi); font-weight:700; }
+  .share-hint.unlocked{ color:var(--gold-hi); font-weight:500; }
+
+  /* ---------- 보너스 쿠키 ---------- */
+  .bonus{ margin-top:16px; }
+  .bonus-box{
+    position:relative; overflow:hidden; text-align:center;
+    padding:16px 16px 14px; border-radius:18px;
+    border:1px solid rgba(232,196,122,.38);
+    background:linear-gradient(180deg, rgba(34,47,90,.72), rgba(18,26,52,.84));
+    box-shadow:0 12px 30px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .bonus-box::before{
+    content:""; position:absolute; inset:0 0 auto 0; height:96px; pointer-events:none;
+    background:radial-gradient(70% 100% at 50% 0%, rgba(232,196,122,.15), rgba(232,196,122,0) 100%);
+  }
+  .bonus.show .bonus-box{ animation:rise .55s cubic-bezier(.2,.75,.3,1) both; }
+  .bonus-tag{
+    position:relative; display:inline-block; padding:3px 12px; border-radius:999px;
+    font-family:var(--serif); font-weight:700; font-size:13px; letter-spacing:.05em;
+    color:var(--gold-hi); background:rgba(232,196,122,.14); border:1px solid rgba(232,196,122,.34);
+  }
+  .bonus-guide{ position:relative; margin:8px 0 0; font-size:13.5px; color:var(--muted); word-break:keep-all; }
+  .bonuspicks{ position:relative; max-width:250px; margin:0 auto; padding:8px 0 2px; gap:4px; }
+  .bonuspicks::before{ width:210px; height:120px; }
+  .bonuspicks .cookie{ padding:6px 4px 2px; max-width:96px; }
+  .bonuspicks .badge{ width:30px; height:30px; font-size:16px; }
+  .bcard{
+    position:relative; margin-top:12px; padding:14px 14px 12px; text-align:left;
+    border-radius:14px; border:1px solid rgba(232,196,122,.34);
+    background:rgba(232,196,122,.09);
+  }
+  .bcard.show{ animation:rise .5s cubic-bezier(.2,.75,.3,1) both; }
+  .bchead{ display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:var(--gold); letter-spacing:.04em; }
+  .bcbadge{
+    width:26px; height:26px; border-radius:50%; flex:0 0 auto; display:grid; place-items:center;
+    font-family:var(--serif); font-weight:900; font-size:14px; line-height:1; color:#221806;
+    background:linear-gradient(160deg, #fbe9c0 0%, #e8c47a 60%, #cfa055 100%);
+  }
+  .bcmsg{
+    margin:8px 0 0; font-family:var(--serif); font-weight:700;
+    font-size:16.5px; line-height:1.6; letter-spacing:-.01em; color:var(--cream);
+    word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .bcmeta{ margin:8px 0 0; font-size:12.5px; color:var(--muted); }
+  .bcmeta b{ color:var(--gold-hi); font-weight:700; }
+
+  /* ---------- 팔로우 혜택 박스 ---------- */
+  .followbox{
+    display:flex; align-items:center; gap:12px;
+    margin-top:16px; padding:14px 15px; border-radius:16px;
+    text-decoration:none; color:var(--cream);
+    background:linear-gradient(135deg, rgba(232,196,122,.18), rgba(232,196,122,.06));
+    border:1px solid rgba(232,196,122,.42);
+    box-shadow:0 10px 26px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.04);
+    transition:transform .15s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .followbox:active{ transform:scale(.985); }
+  .fb-body{ flex:1 1 auto; min-width:0; display:block; }
+  .fb-title{ display:block; font-family:var(--serif); font-weight:700; font-size:14.5px; letter-spacing:.02em; color:var(--gold-hi); }
+  .fb-desc{ display:block; margin-top:3px; font-size:12.5px; line-height:1.55; color:var(--cream); word-break:keep-all; }
+  .fb-arrow{ flex:0 0 auto; font-size:18px; line-height:1; color:var(--gold); }
 
   /* ---------- 연결 버튼 ---------- */
   .funnel{ display:flex; flex-direction:column; gap:10px; margin-top:20px; }
@@ -280,11 +344,6 @@
     font-size:15.5px;
   }
   .fbtn.main small{ display:block; font-size:12.5px; font-weight:500; opacity:.8; margin-top:2px; }
-  .ig{
-    align-self:center; margin-top:2px; padding:6px 10px;
-    font-size:13px; color:var(--gold); text-decoration:none; letter-spacing:.02em;
-    border-bottom:1px dashed rgba(232,196,122,.4);
-  }
 
   /* ---------- FAQ ---------- */
   .faq{ margin-top:30px; }
@@ -335,7 +394,8 @@
   }
   @media (prefers-reduced-motion: reduce){
     .cookie-svg{ animation:none; }
-    .result.show .rcard, .result.show .share, .result.show .funnel{ animation:none; }
+    .result.show .rcard, .result.show .share, .result.show .followbox, .result.show .funnel,
+    .bonus.show .bonus-box, .bcard.show{ animation:none; }
   }
 </style>
 </head>
@@ -454,14 +514,34 @@
           <button type="button" class="btn gold" id="saveBtn">결과 이미지 저장</button>
           <button type="button" class="btn ghost" id="copyBtn">링크 복사</button>
         </div>
-        <p class="tomorrow"><b>내일 자정에 새 쿠키가 열려요</b></p>
+        <p class="share-hint" id="shareHint"><span aria-hidden="true">🍪</span> 결과 이미지 저장 또는 링크 복사하면 <b>오늘의 보너스 쿠키 1개 더 열려요</b></p>
       </div>
+
+      <section class="bonus" id="bonus" hidden aria-live="polite" aria-label="보너스 쿠키">
+        <div class="bonus-box">
+          <span class="bonus-tag">🎁 보너스 쿠키</span>
+          <p class="bonus-guide" id="bonusGuide">남은 쿠키 중 하나를 골라 보세요</p>
+          <div class="cookies bonuspicks" id="bonusPicks" role="group" aria-label="남은 보너스 쿠키"></div>
+          <div class="bcard" id="bonusCard" hidden>
+            <div class="bchead"><span class="bcbadge" id="bBadge" aria-hidden="true">1</span><span id="bLabel">오늘의 추가 한 줄 힌트</span></div>
+            <p class="bcmsg" id="bMsg"></p>
+            <p class="bcmeta">오늘의 키워드 <b id="bKeyword"></b> · 행운의 숫자 <b id="bNumber"></b></p>
+          </div>
+        </div>
+      </section>
+
+      <a class="followbox" href="https://www.instagram.com/dalbittarot_/" target="_blank" rel="noopener">
+        <span class="fb-body">
+          <span class="fb-title">🌙 @dalbittarot_ 팔로우 혜택</span>
+          <span class="fb-desc">팔로우하고 DM이나 댓글로 '쿠키' 남기면 1월 띠별 달력 + 할인 쿠폰 바로 드려요!</span>
+        </span>
+        <span class="fb-arrow" aria-hidden="true">→</span>
+      </a>
 
       <nav class="funnel" aria-label="더 알아보기">
         <a class="fbtn main" href="https://litt.ly/wlee11025_/sale/03rxpKE" target="_blank" rel="noopener"><span>✨ 오늘 뽑은 흐름, 2027 달별로 자세히 보기</span><small>(990원부터) · 신년운세 리포트</small></a>
         <a class="fbtn" href="https://wlee11025-hub.github.io/dalbit-saju/free/">📜 무료 2027 만세력 보기</a>
         <a class="fbtn" href="https://wlee11025-hub.github.io/dalbit-calendar/2027-01/">📅 1월 띠별 연애·금전 달력</a>
-        <a class="ig" href="https://www.instagram.com/dalbittarot_/" target="_blank" rel="noopener">인스타그램 @dalbittarot_</a>
       </nav>
     </section>
 
@@ -652,8 +732,142 @@
     });
   });
 
+  /* ================= 보너스 쿠키 (공유하면 1개 더) ================= */
+  var BONUS_KEY = 'dalbit_cookie_bonus_' + today.key;
+  var bonusEl = document.getElementById('bonus');
+  var bonusPicksEl = document.getElementById('bonusPicks');
+  var bonusGuideEl = document.getElementById('bonusGuide');
+  var bonusCardEl = document.getElementById('bonusCard');
+  var shareHintEl = document.getElementById('shareHint');
+  var bonusPicking = false;
+
+  function bonusOrderForDate(key){
+    var rnd = mulberry32(hashStr('dalbit-cookie-bonus-v1-' + key));
+    var arr = [];
+    for(var i=0;i<FORTUNES.length;i++) arr.push(i);
+    for(var j=arr.length-1;j>0;j--){
+      var r = Math.floor(rnd() * (j+1));
+      var t = arr[j]; arr[j] = arr[r]; arr[r] = t;
+    }
+    return arr;
+  }
+  /* 보너스 운세: 본 쿠키(고른 번호)와 그 번호가 원래 갖고 있던 운세는 제외하고
+     다른 시드(bonus-v1)로 섞은 풀에서 고른다 → 겹치지 않음 */
+  function bonusFortuneFor(k, mainN){
+    var mainIdx = order[mainN-1];
+    var ownIdx = order[k-1];
+    var bo = bonusOrderForDate(today.key).filter(function(i){ return i !== mainIdx && i !== ownIdx; });
+    return FORTUNES[bo[(k-1) % bo.length]];
+  }
+
+  function readBonus(){
+    try{
+      var raw = localStorage.getItem(BONUS_KEY);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      if(!o || !o.unlocked) return null;
+      var pk = parseInt(o.pick, 10);
+      return { unlocked:true, pick:(pk>=1 && pk<=3) ? pk : 0, src:(o.src||''), date:today.key };
+    }catch(e){ return null; }
+  }
+  function writeBonus(b){
+    try{ localStorage.setItem(BONUS_KEY, JSON.stringify({ unlocked:!!b.unlocked, pick:b.pick||0, src:b.src||'', date:today.key })); }catch(e){}
+  }
+
+  function setShareHint(state){
+    if(state === 'unlocked'){
+      shareHintEl.classList.add('unlocked');
+      shareHintEl.textContent = '✨ 보너스 쿠키가 열렸어요 — 아래에서 확인해 보세요';
+    } else if(state === 'all'){
+      shareHintEl.classList.add('unlocked');
+      shareHintEl.textContent = '🌙 오늘의 쿠키를 모두 열었어요 · 내일 자정에 새 쿠키가 열려요';
+    } else {
+      shareHintEl.classList.remove('unlocked');
+      shareHintEl.innerHTML = '<span aria-hidden="true">🍪</span> 결과 이미지 저장 또는 링크 복사하면 <b>오늘의 보너스 쿠키 1개 더 열려요</b>';
+    }
+  }
+
+  function renderBonusCard(k, mainN){
+    var f = bonusFortuneFor(k, mainN);
+    document.getElementById('bBadge').textContent = k;
+    document.getElementById('bMsg').textContent = f.m;
+    document.getElementById('bKeyword').textContent = f.k;
+    document.getElementById('bNumber').textContent = f.n;
+    window.__bonus = { n:k, keyword:f.k, msg:f.m, date:today.key };
+  }
+
+  function buildBonusPicks(mainN){
+    bonusPicksEl.innerHTML = '';
+    [1,2,3].filter(function(x){ return x !== mainN; }).forEach(function(n){
+      var src = document.querySelector('.cookie[data-n="' + n + '"]');
+      if(!src) return;
+      var b = src.cloneNode(true);
+      b.removeAttribute('data-n');
+      b.setAttribute('data-bn', String(n));
+      b.setAttribute('aria-label', '보너스 ' + n + '번 달빛 쿠키 열기');
+      b.addEventListener('click', function(){
+        if(bonusPicking) return;
+        bonusPicking = true;
+        bonusPicksEl.classList.add('picking');
+        b.classList.add('cracking');
+        setTimeout(function(){
+          var cur = readBonus() || { unlocked:true, pick:0, src:'' };
+          cur.pick = n;
+          writeBonus(cur);
+          bonusPicksEl.classList.remove('picking');
+          showBonusState();
+        }, 560);
+      });
+      bonusPicksEl.appendChild(b);
+    });
+  }
+
+  function showBonusState(){
+    var mainN = readChoice();
+    var b = readBonus();
+    if(!mainN || !b || !b.unlocked) return;
+    bonusEl.hidden = false;
+    bonusEl.classList.remove('show');
+    void bonusEl.offsetWidth;
+    bonusEl.classList.add('show');
+    if(b.pick && b.pick !== mainN){
+      bonusGuideEl.hidden = true;
+      bonusPicksEl.hidden = true;
+      bonusPicksEl.innerHTML = '';
+      renderBonusCard(b.pick, mainN);
+      bonusCardEl.hidden = false;
+      bonusCardEl.classList.remove('show');
+      void bonusCardEl.offsetWidth;
+      bonusCardEl.classList.add('show');
+      setShareHint('all');
+    } else {
+      bonusGuideEl.hidden = false;
+      bonusPicksEl.hidden = false;
+      bonusCardEl.hidden = true;
+      bonusCardEl.classList.remove('show');
+      if(!bonusPicksEl.children.length) buildBonusPicks(mainN);
+      setShareHint('unlocked');
+    }
+    bonusPicking = false;
+  }
+
+  /* 결과 이미지 저장·링크 복사를 한 번이라도 누르면 그날 보너스 쿠키 해금 */
+  function unlockBonus(src){
+    var mainN = readChoice();
+    if(!mainN) return false;
+    var b = readBonus();
+    if(b && b.unlocked) return false;
+    writeBonus({ unlocked:true, pick:0, src:src });
+    showBonusState();
+    return true;
+  }
+
   var saved = readChoice();
-  if(saved){ reveal(saved); }
+  if(saved){
+    reveal(saved);
+    var savedBonus = readBonus();
+    if(savedBonus && savedBonus.unlocked){ showBonusState(); }
+  }
 
   /* ================= 토스트 ================= */
   var toastEl = document.getElementById('toast');
@@ -683,7 +897,8 @@
   }
   document.getElementById('copyBtn').addEventListener('click', function(){
     var url = SHARE_URL;
-    function ok(){ toast('오늘의 달빛 쿠키 링크를 복사했어요 ✨'); }
+    var newlyBonus = unlockBonus('copy');
+    function ok(){ toast(newlyBonus ? '링크를 복사했어요 ✨ 보너스 쿠키가 열렸어요' : '오늘의 달빛 쿠키 링크를 복사했어요 ✨'); }
     function fail(){ toast('주소창의 링크를 길게 눌러 복사해 주세요'); }
     try{
       if(navigator.clipboard && navigator.clipboard.writeText){
@@ -963,6 +1178,7 @@
     if(!window.__chosen) return;
     var n = window.__chosen.n;
     var f = fortuneFor(n);
+    var newlyBonus = unlockBonus('save');
     saveBtn.disabled = true;
     saveBtn.textContent = '이미지 준비 중…';
     loadFonts().then(function(){
@@ -973,7 +1189,7 @@
           function done(ok){
             saveBtn.disabled = false;
             saveBtn.textContent = saveLabel;
-            if(ok){ toast('결과 이미지를 저장했어요 ✨'); }
+            if(ok){ toast(newlyBonus ? '결과 이미지를 저장했어요 ✨ 보너스 쿠키가 열렸어요' : '결과 이미지를 저장했어요 ✨'); }
             else { toast('이미지를 저장하지 못했어요. 화면 캡처를 이용해 주세요'); }
           }
           if(c.toBlob){
